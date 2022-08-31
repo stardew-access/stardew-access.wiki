@@ -1,9 +1,3 @@
-# Mod Details
-
-This page contains details about the new feature, keybinds and commands.
-
-*Note that the keybinds can be remapped from the config file, you follow [this](#TODO-add-this) guide.*
-
 ## Features
 
 ### Read Tile
