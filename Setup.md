@@ -90,7 +90,7 @@ In your game folder:
 2. Extract the zip file (extracting it into the download folder should be fine).
 3. Copy/Cut the generated `stardew-access` folder.
 4. Paste it into the `Mods` folder in your game folder.
-5. These instructions are same for most of the mods.
+5. Copy the files in the libraries folder according to you OS and paste them into the Stardew Valley root folder (the folder containing the Mods folder and the StardewModdingAPI). This is a one time process, you won't have to repeat this after updating the mod to next version. TTS should work after this and in case it doesn't, try copying the files over to the mod's folder as well.
 
 ## Other Mods
 
