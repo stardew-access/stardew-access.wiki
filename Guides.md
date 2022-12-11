@@ -12,6 +12,7 @@ To construct buildings like silos, coops, barns, etc. you need to visit the Carp
 
 Steps:-
 1. First we have to go to the farm and mark the position where you want to construct the building. Make sure the area is clear and big enough for the building you want to construct.
+1. To mark a tile, stand on the tile you want to mark and enter the command `mark` followed by the index at which we want to save the position(from 0 to 9 only). example `mark 0`. Also note that this position will be the top left tile of the constructed building.
 1. Go to the `Science House`, you can use debug ws robin to teleport both the player and Robin to the shop.
 Now you can press `W` to make the player face the shop's cabin and then press `X` to open a dialogue box with options for `Shop`, `Upgrade House` and `Construct Farm Buildings`.
 1. Right now we are going to construct a building so we will select the 3rd option, use `w` and `a` to cycle through the options and `[` or `Ctrl Enter` to select it.
