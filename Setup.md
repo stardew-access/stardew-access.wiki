@@ -86,7 +86,7 @@ In your game folder:
 
 ## Mod Installation
 
-1. Download the [latest version.](https://a4a-mods.com/mods/details?uid=2#/downloads)
+1. Download the [latest version.](https://github.com/khanshoaib3/stardew-access/releases)
 2. Extract the zip file (extracting it into the download folder should be fine).
 3. Copy/Cut the generated `stardew-access` folder.
 4. Paste it into the `Mods` folder in your game folder.
