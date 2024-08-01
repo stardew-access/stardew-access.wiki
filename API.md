@@ -23,12 +23,13 @@ Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](h
 - [Inventory and Item Related](#Inventory%20and%20Item%20Related)
 	- [SpeakHoveredInventorySlot()](#SpeakHoveredInventorySlot())
 	- [GetDetailsOfItem()](#GetDetailsOfItem())
-- [Other](#Other)
+- [Menu Helpers](#Menu%20Helpers)
 	- [SpeakHoveredClickableComponentsFromList\<T\>()](#SpeakHoveredClickableComponentsFromList%5C%3CT%5C%3E())
 	- [SpeakClickableComponent()](#SpeakClickableComponent())
 	- [SpeakHoveredOptionsElementSlot()](#SpeakHoveredOptionsElementSlot())
 	- [SpeakHoveredOptionsElementFromList\<T\>()](#SpeakHoveredOptionsElementFromList%5C%3CT%5C%3E())
 	- [SpeakOptionsElement()](#SpeakOptionsElement())
+- [Other](#Other)
 	- [RegisterCustomMenuAsAccessible()](#RegisterCustomMenuAsAccessible())
 	- [RegisterLanguageHelper()](#RegisterLanguageHelper())
 - [Legacy](#Legacy)
@@ -269,7 +270,7 @@ The details of the given `item`.
 | extraItemToShowIndex | string | null | (Optional) The index of the extra item which is generally the required item for the given item. |
 | extraItemToShowAmount | int | -1 | (Optional) The amount or quantity of the extra item. |
 
-## Other
+## Menu Helpers
 
 ### SpeakHoveredClickableComponentsFromList\<T\>()
 
@@ -347,6 +348,8 @@ true if a hovered element was detected, otherwise false.
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
 | element | OptionsElement | - | The element to speak. |
+
+## Other
 
 ### RegisterCustomMenuAsAccessible()
 
