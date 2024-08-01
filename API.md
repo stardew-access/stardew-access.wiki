@@ -1,72 +1,73 @@
-# API
+# API Reference
 
-[Something about the API probably]
+Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](https://github.com/khanshoaib3/stardew-access/blob/development/stardew-access/PublicApi/IStardewAccessApi.cs).
 
 ## Table of Contents
 
-- [Screen Reader Related](#screen-reader-related)
-    - [PrevMenuQueryText](#prevmenuquerytext)
-    - [MenuPrefixText](#menuprefixtext)
-    - [MenuSuffixText](#menusuffixtext)
-    - [MenuPrefixNoQueryText](#menuprefixnoquerytext)
-    - [MenuSuffixNoQueryText](#menusuffixnoquerytext)
-    - [Say()](#saystring-text-boolean-interrupt)
-    - [SayWithChecker()](#saywithcheckerstring-text-boolean-interrupt-string-customquery)
-    - [SayWithMenuChecker()](#saywithmenucheckerstring-text-boolean-interrupt-string-customquery--null)
-    - [SayWithChatChecker()](#saywithchatcheckerstring-text-boolean-interrupt)
-- [Tile Related]()
-    - [SayWithTileQuery()](#saywithtilequerystring-text-int-x-int-y-boolean-interrupt)
-    - [SearchNearbyTiles()](#searchnearbytilesvector2-center-int-limit)
-    - [SearchLocation()](#searchlocation)
-    - [GetNameWithCategoryNameAtTile()](#getnamewithcategorynameattilevector2-tile)
-    - [GetNameAtTile()](#getnameattilevector2-tile)
-    - [SpeakHoveredInventorySlot()](#speakhoveredinventoryslotinventorymenu-inventorymenu-bool-giveextradetails--null-int-hoverprice---1-string-extraitemtoshowindex--null-int-extraitemtoshowamount---1-string-highlighteditemprefix---string-highlighteditemsuffix---int-hoverx--null-int-hovery--null)
-    - [GetDetailsOfItem()](#getdetailsofitemitem-item-bool-giveextradetails--false-int-price---1-string-extraitemtoshowindex--null-int-extraitemtoshowamount---1)
-- [Other](#other)
-    - [SpeakHoveredClickableComponentsFromList<T>()](#speakhoveredclickablecomponentsfromlistlist-cclist-where-t--clickablecomponent)
-    - [SpeakClickableComponent()](#speakclickablecomponentclickablecomponent-component)
-    - [SpeakHoveredOptionsElementSlot()](#speakhoveredoptionselementslotlist-optionslots-list-options-int-currentitemindex)
-    - [SpeakHoveredOptionsElementFromList<T>()](#speakhoveredoptionselementfromlistlist-options-where-t--optionselement)
-    - [SPeakOptionsElement()](#speakoptionselementoptionselement-element)
-    - [RegisterCustomMenuAsAccessible()](#registercustommenuasaccessiblestring-fullnameofclass)
-    - [RegisterLanguageHelper()](#registerlanguagehelperstring-locale-type-helpertype)
-- [Legacy](#legacy)
-    - SpeakHoveredInventorySlot()](#speakhoveredinventoryslotinventorymenu-inventorymenu-bool-giveextradetails--null-int-hoverprice---1-int-extraitemtoshowindex---1-int-extraitemtoshowamount---1-string-highlighteditemprefix---string-highlighteditemsuffix---int-hoverx--null-int-hovery--null)
-    - [GetDetailsOfItem()](#getdetailsofitemitem-item-bool-giveextradetails--false-int-price---1-int-extraitemtoshowindex---1-int-extraitemtoshowamount---1)
+- [Screen Reader Related](#Screen%20Reader%20Related)
+	- [PrevMenuQueryText](#PrevMenuQueryText)
+	- [MenuPrefixText](#MenuPrefixText)
+	- [MenuSuffixText](#MenuSuffixText)
+	- [MenuPrefixNoQueryText](#MenuPrefixNoQueryText)
+	- [MenuSuffixNoQueryText](#MenuSuffixNoQueryText)
+	- [Say()](#Say())
+	- [SayWithChecker()](#SayWithChecker())
+	- [SayWithMenuChecker()](#SayWithMenuChecker())
+	- [SayWithChatChecker()](#SayWithChatChecker())
+- [Tile Related](#Tile%20Related)
+	- [SayWithTileQuery()](#SayWithTileQuery())
+	- [SearchNearbyTiles()](#SearchNearbyTiles())
+	- [SearchLocation()](#SearchLocation())
+	- [GetNameWithCategoryNameAtTile()](#GetNameWithCategoryNameAtTile())
+	- [GetNameAtTile()](#GetNameAtTile())
+- [Inventory and Item Related](#Inventory%20and%20Item%20Related)
+	- [SpeakHoveredInventorySlot()](#SpeakHoveredInventorySlot())
+	- [GetDetailsOfItem()](#GetDetailsOfItem())
+- [Other](#Other)
+	- [SpeakHoveredClickableComponentsFromList\<T\>()](#SpeakHoveredClickableComponentsFromList%5C%3CT%5C%3E())
+	- [SpeakClickableComponent()](#SpeakClickableComponent())
+	- [SpeakHoveredOptionsElementSlot()](#SpeakHoveredOptionsElementSlot())
+	- [SpeakHoveredOptionsElementFromList\<T\>()](#SpeakHoveredOptionsElementFromList%5C%3CT%5C%3E())
+	- [SpeakOptionsElement()](#SpeakOptionsElement())
+	- [RegisterCustomMenuAsAccessible()](#RegisterCustomMenuAsAccessible())
+	- [RegisterLanguageHelper()](#RegisterLanguageHelper())
+- [Legacy](#Legacy)
+	- [SpeakHoveredInventorySlot()](#SpeakHoveredInventorySlot())
+	- [GetDetailsOfItem()](#GetDetailsOfItem())
 
 ## Screen Reader Related
 
-### PrevMenuQueryText
+### PrevMenuQueryText `Property`
 
 **Summary:**
 
 The query text for the previously spoken (or currently being spoken) by the screen reader in current menu. This is used to prevent speaking same texts repeatedly Resets when the menu is closed or changed.
 
-### MenuPrefixText
+### MenuPrefixText `Property`
 
 **Summary:**
 
 The prefix which will get prepended to the next text the screen reader will speak in current menu. Included in query check, alongside PrevMenuQueryText. Resets when the menu is closed or changed.
 
-### MenuSuffixText
+### MenuSuffixText `Property`
 
 **Summary:**
 
 The suffix which will get appended to the next text the screen reader will speak in current menu. Included in query check, alongside PrevMenuQueryText. Resets when the menu is closed or changed.
 
-### MenuPrefixNoQueryText
+### MenuPrefixNoQueryText `Property`
 
 **Summary:**
 
 The prefix which will get prepended to the next text the screen reader will speak in current menu. Won't be included in query check. Resets everytime after use.
 
-### MenuSuffixNoQueryText
+### MenuSuffixNoQueryText `Property`
 
 **Summary:**
 
 The suffix which will get appended to the next text the screen reader will speak in current menu. Won't be included in query check. Resets every time after use.
 
-### Say(String text, Boolean interrupt)
+### Say()
 
 **Summary:**
 
@@ -83,7 +84,7 @@ true if the text was spoken otherwise false.
 | text | string | - | The text to be narrated. |
 | interrupt | bool | - | Whether to skip the currently speaking text or not. |
 
-### SayWithChecker(String text, Boolean interrupt, String? customQuery)
+### SayWithChecker()
 
 **Summary:**
 
@@ -92,15 +93,16 @@ Speaks the text via the loaded screen reader (if any). Skips the text narration 
 **Returns:**
 
 true if the text was spoken otherwise false.
+
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
 | text | string | - | The text to be narrated. |
 | interrupt | boolean | - | Whether to skip the currently speaking text or not. |
-| customQuery | string | null | If set, uses this instead of <text> as query to check whether to speak the text or not. |
+| customQuery | string | null | If set, uses this instead of `text` as query to check whether to speak the text or not. |
 
-### SayWithMenuChecker(String text, Boolean interrupt, String? customQuery)
+### SayWithMenuChecker()
 
 **Summary:**
 
@@ -109,15 +111,16 @@ Speaks the text via the loaded screen reader (if any). Skips the text narration 
 **Returns:**
 
 true if the text was spoken otherwise false.
+
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
 | text | string | - | The text to be narrated. |
 | interrupt | boolean | - | Whether to skip the currently speaking text or not. |
-| customQuery | string | null | If set, uses this instead of <text> as query to check whether to speak the text or not. |
+| customQuery | string | null | If set, uses this instead of `text` as query to check whether to speak the text or not. |
 
-### SayWithChatChecker(String text, Boolean interrupt)
+### SayWithChatChecker()
 
 **Summary:**
 
@@ -126,7 +129,8 @@ Speaks the text via the loaded screen reader (if any). Skips the text narration 
 **Returns:**
 
 true if the text was spoken otherwise false.
-**parameters:**
+
+**Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
@@ -135,7 +139,7 @@ true if the text was spoken otherwise false.
 
 ## Tile Related
 
-### SayWithTileQuery(String text, int x, int y, Boolean interrupt)
+### SayWithTileQuery()
 
 **Summary:**
 
@@ -154,7 +158,7 @@ true if the text was spoken otherwise false.
 | y | int | - | The Y location of tile. |
 | interrupt | bool | - | Whether to skip the currently speaking text or not. |
 
-### SearchNearbyTiles(Vector2 center, int limit)
+### SearchNearbyTiles()
 
 **Summary:**
 
@@ -185,7 +189,7 @@ A dictionary with all the detected tiles along with the name of the object on it
 
 `Dictionary<Vector2, (string name, string category)>`
 
-### GetNameWithCategoryNameAtTile(Vector2 tile)
+### GetNameWithCategoryNameAtTile()
 
 **Summary:**
 
@@ -203,7 +207,7 @@ Name of the object as the first item (name) and category as the second item (cat
 | ---- | ---- | ------------- | ----------- |
 | tile | Vector2 | - | The tile where we want to check the name and category of object if any. |
 
-### GetNameAtTile(Vector2 tile)
+### GetNameAtTile()
 
 **Summary:**
 
@@ -221,45 +225,45 @@ Name of the object. Returns null if no object found.
 
 ## Inventory and Item Related
 
-### SpeakHoveredInventorySlot(InventoryMenu? inventoryMenu, bool? giveExtraDetails = null, int hoverPrice = -1, string? extraItemToShowIndex = null, int extraItemToShowAmount = -1, string highlightedItemPrefix = "", string highlightedItemSuffix = "", int? hoverX = null, int? hoverY = null)
+### SpeakHoveredInventorySlot()
 
 **Summary:**
 
-Speaks the hovered inventory slot from the provided <see cref="InventoryMenu"/>. In case there is nothing in a slot, then it will speak "Empty Slot". Also plays a sound if the slot is grayed out, like tools in <see cref="GeodeMenu">geode menu</see>.
+Speaks the hovered inventory slot from the provided `InventoryMenu`. In case there is nothing in a slot, then it will speak "Empty Slot". Also plays a sound if the slot is grayed out, like tools in geode menu.
 
 **Returns:**
 
-true if any inventory slot was hovered or found at the <hoverX> and <hoverY>.
+true if any inventory slot was hovered or found at the `hoverX` and `hoverY`.
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| inventoryMenu | InventoryMenu | - | The object of <see cref="InventoryMenu"/> whose inventory is to be spoken. |
-| giveExtraDetails | boolean | null | (Optional) Whether to speak extra details about the item in slot or not. Default to null in which case it uses <see cref="ModConfig.DisableInventoryVerbosity"/> to get whether to speak extra details or not. |
-| hoverPrice | int | -1 | (Optional) The price of the hovered item, generally used in <see cref="ShopMenu"/>. |
+| inventoryMenu | InventoryMenu | - | The object of `InventoryMenu` whose inventory is to be spoken. |
+| giveExtraDetails | boolean | null | (Optional) Whether to speak extra details about the item in slot or not. Default to null in which case it uses `DisableInventoryVerbosity` config to get whether to speak extra details or not. |
+| hoverPrice | int | -1 | (Optional) The price of the hovered item, generally used in `ShopMenu`. |
 | extraItemToShowIndex | string | null | (Optional) The index (probably parentSheetIndex) of the extra item which is generally a requirement for the hovered item in certain menus. |
-| extraItemToShowAmount | int | | -1 | (Optional) The amount or quantity of the extra item which is generally a requirement for the hovered item in certain menus. |
-| highlightedItemPrefix | string | "" | (Optional) The prefix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
-| highlightedItemSuffix | string | "" | (Optional) The suffix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
+| extraItemToShowAmount | int | -1 | (Optional) The amount or quantity of the extra item which is generally a requirement for the hovered item in certain menus. |
+| highlightedItemPrefix | string | null | (Optional) The prefix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
+| highlightedItemSuffix | string | null | (Optional) The suffix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
 | hoverX | int | null | (Optional) The X position on screen to check. Default to null, in which case it uses the mouse's X position. |
 | hoverY | int | null | (Optional) The Y position on screen to check. Default to null, in which case it uses the mouse's Y position. |
 
-### GetDetailsOfItem(Item item, bool giveExtraDetails = false, int price = -1, string? extraItemToShowIndex = null, int extraItemToShowAmount = -1)
+### GetDetailsOfItem()
 
 **Summary:**
 
-Get the details (name, description, quality, etc.) of an <see cref="Item"/>.
+Get the details (name, description, quality, etc.) of an `Item`.
 
 **Returns:**
 
-The details of the given <item>.
+The details of the given `item`.
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| item | Item | _false_ | The <see cref="Item"/>'s object that we want to get details of. |
+| item | Item | - | The `Item`'s object that we want to get details of. |
 | giveExtraDetails | boolean | false | (Optional) Whether to also return extra details or not. These include: description, health, stamina and other buffs. |
 | price | int | -1 | (Optional) Generally the selling price of the item. |
 | extraItemToShowIndex | string | null | (Optional) The index of the extra item which is generally the required item for the given item. |
@@ -267,11 +271,11 @@ The details of the given <item>.
 
 ## Other
 
-### SpeakHoveredClickableComponentsFromList<T>(List<T> ccList) where T : ClickableComponent
+### SpeakHoveredClickableComponentsFromList\<T\>()
 
 **Summary:**
 
-Speaks the contents of hovered clickable component from the list. Prioritizes speaking from <see cref="ClickableComponent.ScreenReaderText"/> and <see cref="ClickableComponent.ScreenReaderDescription"/> and if these are empty, speaks the <see cref="ClickableComponent.name"/> and <see cref="ClickableComponent.label"/> as fallback.
+Speaks the contents of hovered clickable component from the list. Prioritizes speaking from `ClickableComponent.ScreenReaderText` and `ClickableComponent.ScreenReaderDescription` and if these are empty, speaks the `ClickableComponent.name` and `ClickableComponent.label` as fallback.
 
 **Returns:**
 
@@ -281,17 +285,13 @@ true if a hovered component was detected, otherwise false.
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| ccList | List<T> | - | The list of components to speak from. |
+| ccList | List\<T\> (where T is `ClickableComponent`) | - | The list of components to speak from. |
 
-### SpeakClickableComponent(ClickableComponent component)
+### SpeakClickableComponent()
 
 **Summary:**
 
-Speaks the contents of the given clickable component. Prioritizes speaking from <see cref="ClickableComponent.ScreenReaderText"/> and <see cref="ClickableComponent.ScreenReaderDescription"/> and if these are empty, speaks the <see cref="ClickableComponent.name"/> and <see cref="ClickableComponent.label"/> as fallback. Ignores speaking if <see cref="ClickableComponent.ScreenReaderIgnore"/> was set to true.
-
-**Returns:**
-
-void.
+Speaks the contents of the given clickable component. Prioritizes speaking from `ClickableComponent.ScreenReaderText` and `ClickableComponent.ScreenReaderDescription` and if these are empty, speaks the `ClickableComponent.name` and `ClickableComponent.label` as fallback. Ignores speaking if `ClickableComponent.ScreenReaderIgnore` was set to true.
 
 **Parameters:**
 
@@ -299,11 +299,11 @@ void.
 | ---- | ---- | ------------- | ----------- |
 |component | ClickableComponent | - | The component to speak. |
 
-### SpeakHoveredOptionsElementSlot(List<ClickableComponent> optionSlots, List<OptionsElement> options, int currentItemIndex)
+### SpeakHoveredOptionsElementSlot()
 
 **Summary:**
 
-Speaks the hovered element from list which are being drawn/rendered in slots. Prioritizes speaking from <see cref="OptionsElement.ScreenReaderText"/> and <see cref="OptionsElement.ScreenReaderDescription"/> and if these are empty, speaks the <see cref="OptionsElement.label"/> as fallback.
+Speaks the hovered element from list which are being drawn/rendered in slots. Prioritizes speaking from `OptionsElement.ScreenReaderText` and `OptionsElement.ScreenReaderDescription` and if these are empty, speaks the `OptionsElement.label` as fallback.
 
 **Returns:**
 
@@ -313,19 +313,19 @@ true if a hovered element was detected, otherwise false.
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| optionSlots | List<ClickableComponent> | - | The slots where the elements will be drawn/rendered. |
-| options | List<OptionsElement> | - | The list of elements. |
+| optionSlots | List\<ClickableComponent\> | - | The slots where the elements will be drawn/rendered. |
+| options | List\<OptionsElement\> | - | The list of elements. |
 | currentItemIndex | int | - | The index of the element currently being rendered in the first slot. |
 
-### SpeakHoveredOptionsElementFromList<T>(List<T> options) where T : OptionsElement
+### SpeakHoveredOptionsElementFromList\<T\>()
 
 **Summary:**
 
-Speaks the hovered element from <options>. Prioritizes speaking from <see cref="OptionsElement.ScreenReaderText"/> and <see cref="OptionsElement.ScreenReaderDescription"/> and if these are empty, speaks the <see cref="OptionsElement.label"/> as fallback.
+Speaks the hovered element from `options`. Prioritizes speaking from `OptionsElement.ScreenReaderText` and `OptionsElement.ScreenReaderDescription` and if these are empty, speaks the `OptionsElement.label` as fallback.
 
 **Remarks:**
 
-Only use this when elements are being drawn independently from slots or when the element's position is correctly reflected in <see cref="OptionsElement.bounds"/>.
+Only use this when elements are being drawn independently from slots or when the element's position is correctly reflected in `OptionsElement.bounds`.
 
 **Returns:**
 
@@ -335,15 +335,12 @@ true if a hovered element was detected, otherwise false.
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| options | List<T> | The list of elements. |
+| options | List\<T\> (where T is `OptionsElement`)| - | The list of elements. |
 
-### SPeakOptionsElement(OptionsElement element)
+### SpeakOptionsElement()
 
 **Summary:**
 
-**Returns:**
-
-void.
 
 **Parameters:**
 
@@ -351,23 +348,19 @@ void.
 | ---- | ---- | ------------- | ----------- |
 | element | OptionsElement | - | The element to speak. |
 
-### RegisterCustomMenuAsAccessible(string? fullNameOfClass)
+### RegisterCustomMenuAsAccessible()
 
 **Summary:**
 
-Necessary to be called once if you have manually made a custom menu of your mod accessible. This will skip stardew Access' patch that speaks the hover info in that menu.
-
-**Returns:**
-
-void.
+Necessary to be called once if you have [manually](MenuAccessibility.md#Manual%20Accessibility) made a custom menu of your mod accessible. This will skip Stardew Access' patch to attempt speaking hovered component i.e., [automatic menu accessibility](MenuAccessibility.md#Automatic%20Accessibility).
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| fullNameOfClass | string | - | The full name of the menu's class. Example: typeof(MyCustomMenu).FullName |
+| fullNameOfClass | string? | - | The full name of the menu's class. Example: typeof(MyCustomMenu).FullName |
 
-### RegisterLanguageHelper(string locale, Type helperType)
+### RegisterLanguageHelper()
 
 **Summary:**
 
@@ -375,65 +368,61 @@ Registers a language helper to be used for a specific locale.
 
 **Remarks:**
 
-The provided helper class should ideally derive from <see cref="LanguageHelperBase"/> for optimal compatibility, though this is not strictly required as long as it implements <see cref="ILanguageHelper"/>.
-
-**Returns:**
-
-void.
+The provided helper class should ideally derive from `LanguageHelperBase` for optimal compatibility, though this is not strictly required as long as it implements `ILanguageHelper`.
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
 | locale | string | - | The locale for which the helper should be used (e.g., "en", "fr", "es-es"). |
-| helperType | type | _ | An instance of the language helper class implementing <see cref="ILanguageHelper"/>. |
+| helperType | Type | - | An instance of the language helper class implementing `ILanguageHelper`. |
 
 ## Legacy
 
-### SpeakHoveredInventorySlot(InventoryMenu? inventoryMenu, bool? giveExtraDetails = null, int hoverPrice = -1, int extraItemToShowIndex = -1, int extraItemToShowAmount = -1, string highlightedItemPrefix = "", string highlightedItemSuffix = "", int? hoverX = null, int? hoverY = null)
+### SpeakHoveredInventorySlot()
 
 **Summary:**
 
 **(Legacy! Should not be used from v1.6)**
 
-Speaks the hovered inventory slot from the provided <see cref="InventoryMenu"/>. In case there is nothing in a slot, then it will speak "Empty Slot". Also plays a sound if the slot is grayed out, like tools in <see cref="GeodeMenu">geode menu</see>.
+Speaks the hovered inventory slot from the provided `InventoryMenu`. In case there is nothing in a slot, then it will speak "Empty Slot". Also plays a sound if the slot is grayed out, like tools in geode menu.
 
 **Returns:**
 
-true if any inventory slot was hovered or found at the <hoverX> and <hoverY>.
+true if any inventory slot was hovered or found at the `hoverX` and `hoverY`.
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| inventoryMenu | InventoryMenu | - | The object of <see cref="InventoryMenu"/> whose inventory is to be spoken. |
-| giveExtraDetails | boolean | null | (Optional) Whether to speak extra details about the item in slot or not. Default to null in which case it uses <see cref="ModConfig.DisableInventoryVerbosity"/> to get whether to speak extra details or not. |
-| hoverPrice | int | -1 | (Optional) The price of the hovered item, generally used in <see cref="ShopMenu"/>. |
+| inventoryMenu | InventoryMenu | - | The object of `InventoryMenu` whose inventory is to be spoken. |
+| giveExtraDetails | boolean | null | (Optional) Whether to speak extra details about the item in slot or not. Default to null in which case it uses `DisableInventoryVerbosity` config to get whether to speak extra details or not. |
+| hoverPrice | int | -1 | (Optional) The price of the hovered item, generally used in `ShopMenu`. |
 | extraItemToShowIndex | int | -1 | (Optional) The index (probably parentSheetIndex) of the extra item which is generally a requirement for the hovered item in certain menus. |
-| extraItemToShowAmount | int | | -1 | (Optional) The amount or quantity of the extra item which is generally a requirement for the hovered item in certain menus. |
-| highlightedItemPrefix | string | "" | (Optional) The prefix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
-| highlightedItemSuffix | string | "" | (Optional) The suffix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
+| extraItemToShowAmount | int | -1 | (Optional) The amount or quantity of the extra item which is generally a requirement for the hovered item in certain menus. |
+| highlightedItemPrefix | string | null | (Optional) The prefix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
+| highlightedItemSuffix | string | null | (Optional) The suffix to add to the spoken hovered item's details if it is highlighted i.e., not grayed out. |
 | hoverX | int | null | (Optional) The X position on screen to check. Default to null, in which case it uses the mouse's X position. |
 | hoverY | int | null | (Optional) The Y position on screen to check. Default to null, in which case it uses the mouse's Y position. |
 
-### GetDetailsOfItem(Item item, bool giveExtraDetails = false, int price = -1, int extraItemToShowIndex = -1, int extraItemToShowAmount = -1)
+### GetDetailsOfItem()
 
 **Summary:**
 
 **(Legacy! Should not be used from v1.6)**
 
-Get the details (name, description, quality, etc.) of an <see cref="Item"/>.
+Get the details (name, description, quality, etc.) of an `Item`.
 
 **Returns:**
 
-The details of the given <item>
+The details of the given `item`
 
 **Parameters:**
 
 | Name | Type | Default Value | Description |
 | ---- | ---- | ------------- | ----------- |
-| item | Item | - | The <see cref="Item"/>'s object that we want to get details of. |
-| giveExtraDetails | boolean | false | (Optional )Whether to also return extra details or not. These include: description, health, stamina and other buffs. |
+| item | Item | - | The `Item`'s object that we want to get details of. |
+| giveExtraDetails | boolean | false | (Optional)Whether to also return extra details or not. These include: description, health, stamina and other buffs. |
 | price | int | -1 | (Optional) Generally the selling price of the item. |
 | extraItemToShowIndex | int | -1 | (Optional) The index of the extra item which is generally the required item for the given item. |
 | extraItemToShowAmount | int | -1 | (Optional) The amount or quantity of the extra item. |

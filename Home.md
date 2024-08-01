@@ -1,1 +1,0 @@
-(This page is for mod devs, will be updating this soon.)
