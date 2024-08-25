@@ -5,11 +5,11 @@ Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](h
 ## Table of Contents
 
 - [Screen Reader Related](#Screen%20Reader%20Related)
-	- [PrevMenuQueryText](#PrevMenuQueryText)
-	- [MenuPrefixText](#MenuPrefixText)
-	- [MenuSuffixText](#MenuSuffixText)
-	- [MenuPrefixNoQueryText](#MenuPrefixNoQueryText)
-	- [MenuSuffixNoQueryText](#MenuSuffixNoQueryText)
+	- [PrevMenuQueryText](#PrevMenuQueryText%20%60Property%60)
+	- [MenuPrefixText](#MenuPrefixText%20%60Property%60)
+	- [MenuSuffixText](#MenuSuffixText%20%60Property%60)
+	- [MenuPrefixNoQueryText](#MenuPrefixNoQueryText%20%60Property%60)
+	- [MenuSuffixNoQueryText](#MenuSuffixNoQueryText%20%60Property%60)
 	- [Say()](#Say())
 	- [SayWithChecker()](#SayWithChecker())
 	- [SayWithMenuChecker()](#SayWithMenuChecker())
@@ -24,6 +24,7 @@ Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](h
 	- [SpeakHoveredInventorySlot()](#SpeakHoveredInventorySlot())
 	- [GetDetailsOfItem()](#GetDetailsOfItem())
 - [Menu Helpers](#Menu%20Helpers)
+	- [PrimaryInfoKey](#PrimaryInfoKey%20%60Property%60)
 	- [SpeakHoveredClickableComponentsFromList\<T\>()](#SpeakHoveredClickableComponentsFromList%5C%3CT%5C%3E())
 	- [SpeakClickableComponent()](#SpeakClickableComponent())
 	- [SpeakHoveredOptionsElementSlot()](#SpeakHoveredOptionsElementSlot())
@@ -44,11 +45,19 @@ Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](h
 
 The query text for the previously spoken (or currently being spoken) by the screen reader in current menu. This is used to prevent speaking same texts repeatedly Resets when the menu is closed or changed.
 
+**Type:**
+
+`String`
+
 ### MenuPrefixText `Property`
 
 **Summary:**
 
 The prefix which will get prepended to the next text the screen reader will speak in current menu. Included in query check, alongside PrevMenuQueryText. Resets when the menu is closed or changed.
+
+**Type:**
+
+`String`
 
 ### MenuSuffixText `Property`
 
@@ -56,17 +65,29 @@ The prefix which will get prepended to the next text the screen reader will spea
 
 The suffix which will get appended to the next text the screen reader will speak in current menu. Included in query check, alongside PrevMenuQueryText. Resets when the menu is closed or changed.
 
+**Type:**
+
+`String`
+
 ### MenuPrefixNoQueryText `Property`
 
 **Summary:**
 
 The prefix which will get prepended to the next text the screen reader will speak in current menu. Won't be included in query check. Resets everytime after use.
 
+**Type:**
+
+`String`
+
 ### MenuSuffixNoQueryText `Property`
 
 **Summary:**
 
 The suffix which will get appended to the next text the screen reader will speak in current menu. Won't be included in query check. Resets every time after use.
+
+**Type:**
+
+`String`
 
 ### Say()
 
@@ -272,6 +293,14 @@ The details of the given `item`.
 
 ## Menu Helpers
 
+### PrimaryInfoKey `Property`
+
+(Default to `C`) Mainly used to speak some visual information in a menu like some label(s) which isn't reachable by gamepad naviagtion.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
 ### SpeakHoveredClickableComponentsFromList\<T\>()
 
 **Summary:**
@@ -351,7 +380,7 @@ true if a hovered element was detected, otherwise false.
 
 ## Other
 
-### RegisterCustomMenuAsAccessible()
+RegisterCustomMenuAsAccessible()### RegisterCustomMenuAsAccessible()
 
 **Summary:**
 
