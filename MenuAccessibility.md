@@ -93,7 +93,7 @@ The best gist of manual accessibility is this:
 
 The preferred method to detect the hovered component in would be the `draw()` method.
 
-In the method you can loop through all the components and check if the mouse cursor is inside one of them, which will be the hovered component. And then you can speak it's information using the [SayWithMenuChecker()](API.md#SayWithMenuChecker()) method.
+In the method you can loop through all the components and check if the mouse cursor is inside one of them, which will be the hovered component. And then you can speak it's information using the [SayWithMenuChecker()](API#SayWithMenuChecker()) method.
 
 Because the menu uses a menu query checker, it will not repeatedly speak the hovered component's info.
 
@@ -123,13 +123,13 @@ public override void draw(SpriteBatch b)
 ```
 
 > [!Note]
-> There are also some [helper methods](API.md#Menu%20Helpers) in the api which can be used to speak components that are of type `ClickableComponent` or `OptionsElement` without you needing to detect the hovered component.
+> There are also some [helper methods](API#Menu%20Helpers) in the api which can be used to speak components that are of type `ClickableComponent` or `OptionsElement` without you needing to detect the hovered component.
 
 ### Using the `PrimaryInfoKey` Keybind to Speak Extra Information
 
 Detecting if the keybind is pressed is simple, by using `JustPressed()`, but to speak any text, we tend to **not** use `SayWithMenuChecker()` api because it arises a conflict in the query checker which ends up in the text being overridden and not spoken.
 
-Instead, we use the [Say()](API.md#Say()) to overcome this conflict.
+Instead, we use the [Say()](API#Say()) to overcome this conflict.
 
 **Example:**
 
@@ -152,7 +152,7 @@ public override void draw(SpriteBatch b)
 
 This is done to stop stardew access from attempting to detect and speak the menu components automatically (i.e. [auto accessibility](#Automatic%20Accessibility)).
 
-The [RegisterCustomMenuAsAccessible()](API.md#RegisterCustomMenuAsAccessible()) is used to register menus and it should be called only once, right after the api is initialized.
+The [RegisterCustomMenuAsAccessible()](API#RegisterCustomMenuAsAccessible()) is used to register menus and it should be called only once, right after the api is initialized.
 
 ```csharp
 public override void Entry(IModHelper helper)

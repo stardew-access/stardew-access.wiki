@@ -384,7 +384,7 @@ RegisterCustomMenuAsAccessible()### RegisterCustomMenuAsAccessible()
 
 **Summary:**
 
-Necessary to be called once if you have [manually](MenuAccessibility.md#Manual%20Accessibility) made a custom menu of your mod accessible. This will skip Stardew Access' patch to attempt speaking hovered component i.e., [automatic menu accessibility](MenuAccessibility.md#Automatic%20Accessibility).
+Necessary to be called once if you have [manually](MenuAccessibility#Manual%20Accessibility) made a custom menu of your mod accessible. This will skip Stardew Access' patch to attempt speaking hovered component i.e., [automatic menu accessibility](MenuAccessibility#Automatic%20Accessibility).
 
 **Parameters:**
 

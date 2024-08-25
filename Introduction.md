@@ -4,6 +4,6 @@ Documentation for the mod devs.
 (Definitely needs to be changed lol)
 
 - [Usage](./Usage.md)
-  - [Menu Accessibility](./MenuAccessibility.md)
-  - [Map Accessibility](./MapAccessibility.md)
-- [API Reference](./API.md)
+  - [Menu Accessibility](MenuAccessibility)
+  - [Map Accessibility](MapAccessibility)
+- [API Reference](API)
