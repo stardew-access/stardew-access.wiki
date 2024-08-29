@@ -2,15 +2,15 @@
 
 **Table of Contents:**
 
-- [Automatic Accessibility](#Automatic%20Accessibility)
-	- [Describing Menu Components](#Describing%20Menu%20Components)
-		- [Components of Type ClickableComponent](#Components%20of%20Type%20%60ClickableComponent%60)
-			- [Common Buttons](#Common%20Buttons)
-		- [Components of Type OptionsElement](#Components%20of%20Type%20%60OptionsElement%60)
-- [Manual Accessibility](#Manual%20Accessibility)
-	- [Detecting and Speaking Hovered Component](#Detecting%20and%20Speaking%20Hovered%20Component)
-	- [Using the PrimaryInfoKey Keybind to Speak Extra Information](#Using%20the%20%60PrimaryInfoKey%60%20Keybind%20to%20Speak%20Extra%20Information)
-	- [Registering the Custom Menu as Accessible](#Registering%20the%20Custom%20Menu%20as%20Accessible)
+- [Automatic Accessibility](#automatic-accessibility)
+	- [Describing Menu Components](#describing-menu-components)
+		- [Components of Type `ClickableComponent`](#components-of-type-clickablecomponent)
+			- [Common Buttons](#common-buttons)
+		- [Components of Type `OptionsElement`](#components-of-type-optionselement)
+- [Manual Accessibility](#manual-accessibility)
+	- [Detecting and Speaking Hovered Component](#detecting-and-speaking-hovered-component)
+	- [Using the `PrimaryInfoKey` Keybind to Speak Extra Information](#using-the-primaryinfokey-keybind-to-speak-extra-information)
+	- [Registering the Custom Menu as Accessible](#registering-the-custom-menu-as-accessible)
 
 ## Automatic Accessibility
 
