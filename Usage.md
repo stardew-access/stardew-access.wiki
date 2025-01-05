@@ -11,7 +11,7 @@
 You can access the API via SMAPI's `ModRegistry`:
 
 ```csharp
-IStardewAccessAPI? stardewAccessApi = this.Helper.ModRegistry.GetApi<IFluentApi>("shoaib.stardewaccess");
+IStardewAccessApi? stardewAccessApi = this.Helper.ModRegistry.GetApi<IStardewAccessApi>("shoaib.stardewaccess");
 ```
 <!-- TODO Update link to use master branch -->
 For a quick reference to the API, refer to the [API Reference page](API) and grab the interface [refer here](https://github.com/khanshoaib3/stardew-access/blob/development/stardew-access/PublicApi/IStardewAccessApi.cs)
