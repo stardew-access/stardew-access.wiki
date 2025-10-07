@@ -2,15 +2,16 @@
 
 **Table of Contents:**
 
-- [Automatic Accessibility](#automatic-accessibility)
-	- [Describing Menu Components](#describing-menu-components)
-		- [Components of Type `ClickableComponent`](#components-of-type-clickablecomponent)
-			- [Common Buttons](#common-buttons)
-		- [Components of Type `OptionsElement`](#components-of-type-optionselement)
-- [Manual Accessibility](#manual-accessibility)
-	- [Detecting and Speaking Hovered Component](#detecting-and-speaking-hovered-component)
-	- [Using the `PrimaryInfoKey` Keybind to Speak Extra Information](#using-the-primaryinfokey-keybind-to-speak-extra-information)
-	- [Registering the Custom Menu as Accessible](#registering-the-custom-menu-as-accessible)
+- [Making Custom Menus Accessible](#making-custom-menus-accessible)
+	- [Automatic Accessibility](#automatic-accessibility)
+		- [Describing Menu Components](#describing-menu-components)
+			- [Components of Type `ClickableComponent`](#components-of-type-clickablecomponent)
+				- [Common Buttons](#common-buttons)
+			- [Components of Type `OptionsElement`](#components-of-type-optionselement)
+	- [Manual Accessibility](#manual-accessibility)
+		- [Detecting and Speaking Hovered Component](#detecting-and-speaking-hovered-component)
+		- [Using the `PrimaryInfoKey` Keybind to Speak Extra Information](#using-the-primaryinfokey-keybind-to-speak-extra-information)
+		- [Disabling Auto Accessibility](#disabling-auto-accessibility)
 
 ## Automatic Accessibility
 
@@ -148,11 +149,15 @@ public override void draw(SpriteBatch b)
 }
 ```
 
-### Registering the Custom Menu as Accessible
+### Disabling Auto Accessibility
 
-This is done to stop stardew access from attempting to detect and speak the menu components automatically (i.e. [auto accessibility](#Automatic%20Accessibility)).
+If you've made the custom menu accessible and want to stop stardew access attempting to detect and speak the menu components automatically (i.e. [auto accessibility](#automatic-accessibility)), you can do so with the following three apis:
 
-The [RegisterCustomMenuAsAccessible()](API#RegisterCustomMenuAsAccessible()) is used to register menus and it should be called only once, right after the api is initialized.
+1. RegisterCustomMenuAsAccessible - A combination of IgnoreHoverTextInMenu and IgnoreClickableComponentsInMenu. Ignores both the hover texts and the clickable components.
+2. IgnoreHoverTextInMenu - Ignores speaking hover texts of the menu
+3. IgnoreHoverTextInMenu - Ignores speaking clickable components of the menu. The clickable components are found with `IClickableMenu.allClickableCompnents` as well as by using reflection to get the fields of type `ClickableComponent`.
+
+Example:
 
 ```csharp
 public override void Entry(IModHelper helper)
@@ -165,6 +170,3 @@ public override void Entry(IModHelper helper)
 	}
 }
 ```
-
-> [!Note]
-> If you're using a mixture of manual and automatic accessibility, i.e., manually speaking custom components or extra information and using automatic accessibility for the rest, in that you need not register the menu as that will prevent the automatic accessibility.

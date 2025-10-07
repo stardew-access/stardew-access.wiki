@@ -4,37 +4,56 @@ Quick reference for the mod's API which can be found in [IStardewAccessAPI.cs](h
 
 ## Table of Contents
 
-- [Screen Reader Related](#screen-reader-related)
-	- [PrevMenuQueryText `Property`](#prevmenuquerytext-property)
-	- [MenuPrefixText `Property`](#menuprefixtext-property)
-	- [MenuSuffixText `Property`](#menusuffixtext-property)
-	- [MenuPrefixNoQueryText `Property`](#menuprefixnoquerytext-property)
-	- [MenuSuffixNoQueryText `Property`](#menusuffixnoquerytext-property)
-	- [Say()](#say)
-	- [SayWithChecker()](#saywithchecker)
-	- [SayWithMenuChecker()](#saywithmenuchecker)
-	- [SayWithChatChecker()](#saywithchatchecker)
-- [Tile Related](#tile-related)
-	- [SayWithTileQuery()](#saywithtilequery)
-	- [SearchNearbyTiles()](#searchnearbytiles)
-	- [SearchLocation()](#searchlocation)
-	- [GetNameWithCategoryNameAtTile()](#getnamewithcategorynameattile)
-	- [GetNameAtTile()](#getnameattile)
-- [Inventory and Item Related](#inventory-and-item-related)
-	- [SpeakHoveredInventorySlot()](#speakhoveredinventoryslot)
-	- [GetDetailsOfItem()](#getdetailsofitem)
-- [Menu Helpers](#menu-helpers)
-	- [PrimaryInfoKey `Property`](#primaryinfokey-property)
-	- [SpeakHoveredClickableComponentsFromList\<T\>()](#speakhoveredclickablecomponentsfromlist%5Ct%5C)
-	- [SpeakClickableComponent()](#speakclickablecomponent)
-	- [SpeakHoveredOptionsElementSlot()](#speakhoveredoptionselementslot)
-	- [SpeakHoveredOptionsElementFromList\<T\>()](#speakhoveredoptionselementfromlist%5Ct%5C)
-	- [SpeakOptionsElement()](#speakoptionselement)
-- [Other](#other)
-	- [RegisterLanguageHelper()](#registerlanguagehelper)
-- [Legacy](#legacy)
-	- [SpeakHoveredInventorySlot()](#speakhoveredinventoryslot)
-	- [GetDetailsOfItem()](#getdetailsofitem)
+- [API Reference](#api-reference)
+	- [Table of Contents](#table-of-contents)
+	- [Screen Reader Related](#screen-reader-related)
+		- [PrevMenuQueryText `Property`](#prevmenuquerytext-property)
+		- [MenuPrefixText `Property`](#menuprefixtext-property)
+		- [MenuSuffixText `Property`](#menusuffixtext-property)
+		- [MenuPrefixNoQueryText `Property`](#menuprefixnoquerytext-property)
+		- [MenuSuffixNoQueryText `Property`](#menusuffixnoquerytext-property)
+		- [Say()](#say)
+		- [SayWithChecker()](#saywithchecker)
+		- [SayWithMenuChecker()](#saywithmenuchecker)
+		- [SayWithChatChecker()](#saywithchatchecker)
+	- [Tile Related](#tile-related)
+		- [SayWithTileQuery()](#saywithtilequery)
+		- [SearchNearbyTiles()](#searchnearbytiles)
+		- [SearchLocation()](#searchlocation)
+		- [GetNameWithCategoryNameAtTile()](#getnamewithcategorynameattile)
+		- [GetNameAtTile()](#getnameattile)
+	- [Inventory and Item Related](#inventory-and-item-related)
+		- [SpeakHoveredInventorySlot()](#speakhoveredinventoryslot)
+		- [GetDetailsOfItem()](#getdetailsofitem)
+	- [Menu Helpers](#menu-helpers)
+		- [SpeakHoveredClickableComponentsFromList\<T\>()](#speakhoveredclickablecomponentsfromlistt)
+		- [SpeakClickableComponent()](#speakclickablecomponent)
+		- [SpeakHoveredOptionsElementSlot()](#speakhoveredoptionselementslot)
+		- [SpeakHoveredOptionsElementFromList\<T\>()](#speakhoveredoptionselementfromlistt)
+		- [SpeakOptionsElement()](#speakoptionselement)
+	- [Keybinds](#keybinds)
+		- [PrimaryInfoKey `Property`](#primaryinfokey-property)
+		- [LeftClickMainKey `Property`](#leftclickmainkey-property)
+		- [RightClickMainKey `Property`](#rightclickmainkey-property)
+		- [LeftClickAlternateKey `Property`](#leftclickalternatekey-property)
+		- [RightClickAlternateKey `Property`](#rightclickalternatekey-property)
+		- [ChatMenuNextKey `Property`](#chatmenunextkey-property)
+		- [ChatMenuPreviousKey `Property`](#chatmenupreviouskey-property)
+		- [ReadTileKey `Property`](#readtilekey-property)
+		- [ReadStandingTileKey `Property`](#readstandingtilekey-property)
+		- [ReadFlooringKey `Property`](#readflooringkey-property)
+		- [TileCursorUpKey `Property`](#tilecursorupkey-property)
+		- [TileCursorRightKey `Property`](#tilecursorrightkey-property)
+		- [TileCursorDownKey `Property`](#tilecursordownkey-property)
+		- [TileCursorLeftKey `Property`](#tilecursorleftkey-property)
+	- [Others](#others)
+		- [RegisterCustomMenuAsAccessible()](#registercustommenuasaccessible)
+		- [IgnoreHoverTextInMenu()](#ignorehovertextinmenu)
+		- [IgnoreClickableComponentsInMenu()](#ignoreclickablecomponentsinmenu)
+		- [RegisterLanguageHelper()](#registerlanguagehelper)
+	- [Legacy](#legacy)
+		- [SpeakHoveredInventorySlot()](#speakhoveredinventoryslot-1)
+		- [GetDetailsOfItem()](#getdetailsofitem-1)
 
 
 ## Screen Reader Related
@@ -293,14 +312,6 @@ The details of the given `item`.
 
 ## Menu Helpers
 
-### PrimaryInfoKey `Property`
-
-(Default to `C`) Mainly used to speak some visual information in a menu like some label(s) which isn't reachable by gamepad naviagtion.
-
-**Type:**
-
-`StardewModdingAPI.Utilities.KeybindList`
-
 ### SpeakHoveredClickableComponentsFromList\<T\>()
 
 **Summary:**
@@ -378,13 +389,149 @@ true if a hovered element was detected, otherwise false.
 | ---- | ---- | ------------- | ----------- |
 | element | OptionsElement | - | The element to speak. |
 
-## Other
+## Keybinds
 
-RegisterCustomMenuAsAccessible()### RegisterCustomMenuAsAccessible()
+### PrimaryInfoKey `Property`
+
+(Default to `C`) Mainly used to speak some visual information in a menu like some label(s) which isn't reachable by gamepad naviagtion.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### LeftClickMainKey `Property`
+
+Primary key to simulate mouse left click.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### RightClickMainKey `Property`
+
+Primary key to simulate mouse right click.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### LeftClickAlternateKey `Property`
+
+Secondary key to simulate mouse left click.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### RightClickAlternateKey `Property`
+
+Secondary key to simulate mouse right click.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### ChatMenuNextKey `Property`
+
+Key to read previous chat message.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### ChatMenuPreviousKey `Property`
+
+Key to read next chat message.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### ReadTileKey `Property`
+
+Key to manually trigger read tile for the tile player is looking at.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### ReadStandingTileKey `Property`
+
+Key to manually trigger read tile for the tile player is standing on.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### ReadFlooringKey `Property`
+
+Key to toggle reading floorings.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### TileCursorUpKey `Property`
+
+Key to move the cursor one tile up.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### TileCursorRightKey `Property`
+
+Key to move the cursor one tile right.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### TileCursorDownKey `Property`
+
+Key to move the cursor one tile down.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+### TileCursorLeftKey `Property`
+
+Key to move the cursor one tile left.
+
+**Type:**
+
+`StardewModdingAPI.Utilities.KeybindList`
+
+## Others
+
+### RegisterCustomMenuAsAccessible()
 
 **Summary:**
 
-Necessary to be called once if you have [manually](MenuAccessibility#Manual%20Accessibility) made a custom menu of your mod accessible. This will skip Stardew Access' patch to attempt speaking hovered component i.e., [automatic menu accessibility](MenuAccessibility#Automatic%20Accessibility).
+Necessary to be called once if you have [manually](MenuAccessibility#Manual-Accessibility) made a custom menu of your mod accessible. This will skip Stardew Access' patch to attempt speaking hovered component i.e., [automatic menu accessibility](MenuAccessibility#Automatic-Accessibility).
+
+**Parameters:**
+
+| Name | Type | Default Value | Description |
+| ---- | ---- | ------------- | ----------- |
+| fullNameOfClass | string? | - | The full name of the menu's class. Example: typeof(MyCustomMenu).FullName |
+
+### IgnoreHoverTextInMenu()
+
+Ignores speaking hover texts of the menu.
+
+**Parameters:**
+
+| Name | Type | Default Value | Description |
+| ---- | ---- | ------------- | ----------- |
+| fullNameOfClass | string? | - | The full name of the menu's class. Example: typeof(MyCustomMenu).FullName |
+
+### IgnoreClickableComponentsInMenu()
+
+Ignores speaking clickable components of the menu.
+The clickable components are found with `IClickableMenu.allClickableCompnents`
+as well as by using reflection to get the fields of type `ClickableComponent`
 
 **Parameters:**
 

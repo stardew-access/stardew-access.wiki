@@ -13,46 +13,14 @@ So instead, we use the tile property, **`TileDesc`**, to describe tiles which ca
 
 **Value Format:**
 
-> \<category\>,\<name\>,\<translation-key\>
+> \<category\>,\<name\>,\<optional:translation-key\>,\<optional:unique-id>
 
 **Example:** `decor,Bookshelf,static_tile-common-bookshelf`
 
 ### `category`
 
 Screen reader users use this to filter out the tiles in an area so be mindful with this.
-It recommend that you use one of the pre-defined categories, which you can 
-
-**Pre-defined Category IDs:**
-
-- **animals**
-- bridges
-- buildings
-- bushes
-- bundles
-- containers
-- crops
-- debris
-- **decor**
-- doors
-- dropped_items
-- farmers
-- fishing
-- fishponds
-- flooring
-- **furniture**
-- **interactables**
-- machines
-- mine_items
-- monsters
-- **npcs**
-- **other**
-- pending
-- quest
-- ready
-- resource_clumps
-- trees
-- unknown
-- water
+You can find a set of categories already in use by stardew access [here](https://github.com/stardew-access/stardew-access/blob/development/stardew-access/Utils/Category.cs), it is recommened you use one of these but the categories are dynamic, so a new one will be created if not matched with the existing ones.
 
 ### `name`
 
@@ -60,11 +28,16 @@ The name or description of the tile. This is what the screen reader will speak.
 
 ### `translation-key` (optional)
 
-You can use this to internationalize the tile's name.
-But the mod only supports translation keys from [static_tiles.en.ftl](https://github.com/khanshoaib3/stardew-access/blob/master/stardew-access/i18n/static_tiles.en.ftl) and [en.ftl](https://github.com/khanshoaib3/stardew-access/blob/master/stardew-access/i18n/en.ftl) files.
-
-**You can't define more translation keys, the drawback at the moment.**
+The translation key for the tile.
 
 > [!Note]
-> - If the provided translation key is not found or unable to translate, the mod will fallback to using [name](#name).
+> - If the provided translation key is not found or unable to translate, the mod will fallback to using translation keys from [static_tiles.en.ftl](https://github.com/khanshoaib3/stardew-access/blob/master/stardew-access/i18n/static_tiles.en.ftl) and [en.ftl](https://github.com/khanshoaib3/stardew-access/blob/master/stardew-access/i18n/en.ftl) files.
+> - If that too fails, [name](#name) will be spoken as a fallback.
 > - Use only the translation keys with no variables.
+
+### `unique-id` (optional)
+
+The unique id of your mod. Stardew access will use this to fetch your mod's translation.
+
+> [!Note]
+> If not provided, the mod will fallback to `static_tiles.en.ftl` and `en.ftl` as mentioned earlier.
